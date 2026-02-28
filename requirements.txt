@@ -1,8 +1,13 @@
-uvicorn
-fastapi
-psycopg2-binary
-python-dotenv
-sqlalchemy
-alembic
-passlib
-python-jose
+uvicorn             # ASGI server
+fastapi             # FastAPI web app
+psycopg2-binary     # For Postgres
+python-dotenv       # Reading env
+sqlalchemy          # ORM
+alembic             # DB migrations
+python-jose         # For JWT
+passlib[bcrypt]     # For password hashing
+PyPDF2              # For reading PDF
+celery              # For background tasks
+openai              # For OpenAI API calls
+redis               # For cache
+python-multipart    # For handling file upload

@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 import uuid
 
 class CreateUserInput(BaseModel):
@@ -7,6 +7,7 @@ class CreateUserInput(BaseModel):
     password: str
 
 class GetUserResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
     id: uuid.UUID
     name: str
     email: str

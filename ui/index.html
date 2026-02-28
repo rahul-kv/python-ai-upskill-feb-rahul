@@ -6,19 +6,66 @@
     <style>
       body {
         font-family: system-ui, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #f9f9f9;
+      }
+
+      /* Navbar styles */
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #007bff;
+        color: white;
+        padding: 15px;
+      }
+
+      .navbar h2 {
+        margin: 0;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      .navbar div {
+        display: flex;
+        gap: 15px; /* Add spacing between buttons */
+      }
+
+      .navbar button {
+        font-size: 14px;
+        padding: 10px;
+        background-color: #0056b3;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      .navbar button:hover {
+        background-color: #003f6b;
+      }
+
+      /* Main content styling */
+      .container {
         max-width: 600px;
         margin: 40px auto;
         padding: 20px;
-        background: #f9f9f9;
-        border: 1px solid #ddd;
-        border-radius: 10px;
       }
 
-      h2 {
+      .form-card {
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .form-card h3 {
         margin-top: 0;
       }
 
-      input {
+      input,
+      button {
         padding: 8px;
         margin: 8px 0;
         width: 100%;
@@ -30,11 +77,9 @@
         background: #007bff;
         color: white;
         border: none;
-        padding: 10px 16px;
         font-size: 16px;
         border-radius: 4px;
         cursor: pointer;
-        margin-top: 10px;
       }
 
       button:hover {
@@ -48,21 +93,34 @@
     </style>
   </head>
   <body>
-    <h2>Health Tracker - Sign In</h2>
+    <!-- Navigation Bar -->
+    <div class="navbar">
+      <h2 onclick="window.location.href = '/home.html'">Health Tracker</h2>
+    </div>
 
-    <form
-      onsubmit="
-        signin();
-        return false;
-      "
-    >
-      <input id="email" type="email" placeholder="Email" required />
-      <input id="password" type="password" placeholder="Password" required />
-      <button type="submit">Sign In</button>
-    </form>
-
-    <div class="signup-link">
-      <p>Don't have an account? <a href="signup.html">Sign up here</a></p>
+    <!-- Sign In Form (Card) -->
+    <div class="container">
+      <div class="form-card">
+        <h3>Sign In</h3>
+        <form
+          onsubmit="
+            signin();
+            return false;
+          "
+        >
+          <input id="email" type="email" placeholder="Email" required />
+          <input
+            id="password"
+            type="password"
+            placeholder="Password"
+            required
+          />
+          <button type="submit">Sign In</button>
+        </form>
+        <div class="signup-link">
+          <p>Don't have an account? <a href="signup.html">Sign up here</a></p>
+        </div>
+      </div>
     </div>
 
     <script>
@@ -72,7 +130,7 @@
         const email = document.getElementById("email").value;
         const password = document.getElementById("password").value;
 
-        const res = await fetch(`${API}/login`, {
+        const res = await fetch(`${API}/users/login`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email, password }),
@@ -81,7 +139,7 @@
 
         if (data.access_token) {
           localStorage.setItem("token", data.access_token);
-          window.location.href = "profile.html"; // Redirect to profile after successful login
+          window.location.href = "home.html"; // Redirect to home page after successful login
         } else {
           alert("Login failed. Please check your credentials.");
         }

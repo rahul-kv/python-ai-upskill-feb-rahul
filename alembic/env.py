@@ -4,8 +4,8 @@ from sqlalchemy import engine_from_config
 from sqlalchemy import pool
 
 from alembic import context
-from db.session import DB_URL
-from db.models import Base
+from app.db.session import DB_URL
+from app.db.models import Base
 
 
 config = context.config
