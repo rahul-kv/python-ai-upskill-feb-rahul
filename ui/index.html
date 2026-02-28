@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Health Tracker</title>
+    <title>Sign In - Health Tracker</title>
     <style>
       body {
         font-family: system-ui, sans-serif;
@@ -14,8 +14,7 @@
         border-radius: 10px;
       }
 
-      h2,
-      h3 {
+      h2 {
         margin-top: 0;
       }
 
@@ -42,92 +41,51 @@
         background: #0056b3;
       }
 
-      ul {
-        list-style: none;
-        padding: 0;
-      }
-
-      li {
-        background: white;
-        border: 1px solid #ccc;
-        margin-top: 8px;
-        padding: 10px;
-        border-radius: 4px;
-      }
-
-      form {
-        margin-bottom: 30px;
+      .signup-link {
+        text-align: center;
+        margin-top: 20px;
       }
     </style>
   </head>
   <body>
-    <h2>Health Tracker</h2>
+    <h2>Health Tracker - Sign In</h2>
 
-    <form id="form">
-      <label>Date (YYYY-MM-DD)</label>
-      <input id="date" type="text" placeholder="e.g. 2024-04-24" required />
-
-      <label>Hb Value</label>
-      <input
-        id="hb"
-        type="number"
-        step="0.1"
-        placeholder="e.g. 13.5"
-        required
-      />
-
-      <button type="submit">Submit</button>
+    <form
+      onsubmit="
+        signin();
+        return false;
+      "
+    >
+      <input id="email" type="email" placeholder="Email" required />
+      <input id="password" type="password" placeholder="Password" required />
+      <button type="submit">Sign In</button>
     </form>
 
-    <h3>Hb History</h3>
-    <ul id="list"></ul>
+    <div class="signup-link">
+      <p>Don't have an account? <a href="signup.html">Sign up here</a></p>
+    </div>
 
     <script>
       const API = "http://localhost:8000";
 
-      document
-        .getElementById("form")
-        .addEventListener("submit", async function (e) {
-          e.preventDefault();
-          await submit();
-        });
+      async function signin() {
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
 
-      async function submit() {
-        const date = document.getElementById("date").value;
-        const hb = parseFloat(document.getElementById("hb").value);
-
-        const response = await fetch(`${API}/records`, {
+        const res = await fetch(`${API}/login`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ date, hb }),
+          body: JSON.stringify({ email, password }),
         });
-
-        if (!response.ok) {
-          const errorText = await response.text();
-          console.error("POST failed:", response.status, errorText);
-          return;
-        }
-
-        document.getElementById("date").value = "";
-        document.getElementById("hb").value = "";
-
-        load();
-      }
-
-      async function load() {
-        const res = await fetch(`${API}/records`);
         const data = await res.json();
-        const list = document.getElementById("list");
-        list.innerHTML = "";
 
-        data.forEach((records) => {
-          const li = document.createElement("li");
-          li.innerText = `${records.date} → ${records.hb}`;
-          list.appendChild(li);
-        });
+        if (data.access_token) {
+          localStorage.setItem("token", data.access_token);
+          window.location.href = "profile.html"; // Redirect to profile after successful login
+        } else {
+          alert("Login failed. Please check your credentials.");
+        }
       }
-
-      load();
     </script>
   </body>
 </html>
