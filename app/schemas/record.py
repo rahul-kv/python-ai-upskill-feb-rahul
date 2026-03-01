@@ -5,7 +5,7 @@ from typing import Optional
 class CreateRecordInput(BaseModel):
     date: DateType
     metric: str = Field(..., example="hb")
-    value: float = Field(..., ge=12.0, le=17.0)
+    value: float = Field(..., gt=0)
     file_id: Optional[str] = None
 
 class CreateRecordResponse(BaseModel):

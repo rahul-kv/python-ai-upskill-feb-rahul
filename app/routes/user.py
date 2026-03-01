@@ -1,5 +1,4 @@
 from fastapi import Depends, APIRouter, HTTPException
-from app.dependencies import get_current_user
 from app.schemas.user import CreateUserInput, UserLoginInput, GetUserResponse, Token
 from app.db.models import User
 from app.dependencies import get_db, get_current_user

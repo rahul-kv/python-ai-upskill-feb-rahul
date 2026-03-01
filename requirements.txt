@@ -11,3 +11,4 @@ celery              # For background tasks
 openai              # For OpenAI API calls
 redis               # For cache
 python-multipart    # For handling file upload
+bcrypt==4.0.1       # For password hashing

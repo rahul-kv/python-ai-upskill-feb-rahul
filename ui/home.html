@@ -167,8 +167,9 @@
         <label>Metric</label>
         <select id="metric">
           <option value="hb">Hb</option>
+          <option value="tsh">TSH</option>
+          <option value="glucose">Glucose</option>
           <option value="cholesterol">Cholesterol</option>
-          <option value="blood_sugar">Blood Sugar</option>
         </select>
 
         <label>Date</label>
@@ -198,6 +199,10 @@
       const API = "http://localhost:8000";
       const token = localStorage.getItem("token");
 
+      if (!token) {
+        window.location.href = "index.html";
+      }
+
       function logout() {
         localStorage.removeItem("token");
         window.location.href = "/index.html";
@@ -216,7 +221,7 @@
         const date = document.getElementById("record-date").value;
         const value = parseFloat(document.getElementById("record-value").value);
 
-        const res = await fetch(`${API}/records`, {
+        const res = await fetch(`${API}/records/`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -268,9 +273,18 @@
       }
 
       async function load() {
-        const res = await fetch(`${API}/records`, {
+        const res = await fetch(`${API}/records/`, {
           headers: { Authorization: `Bearer ${token}` },
         });
+
+        if (!res.ok) {
+          if (res.status === 401) {
+            localStorage.removeItem("token");
+            window.location.href = "index.html";
+          }
+          return;
+        }
+
         const data = await res.json();
         const list = document.getElementById("list");
         list.innerHTML = "";

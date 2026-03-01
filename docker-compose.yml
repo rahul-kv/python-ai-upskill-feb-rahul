@@ -18,7 +18,7 @@ services:
   worker:
     image: python:3.10
     container_name: health-worker
-    command: sh -c "pip install -r requirements.txt && celery -A app.tasks.process_file worker --loglevel=info"
+    command: sh -c "pip install -r requirements.txt && celery -A app.tasks.process_file:celery_app worker --loglevel=info"
     working_dir: /app
     volumes:
       - .:/app
