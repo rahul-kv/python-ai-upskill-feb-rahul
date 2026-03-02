@@ -1,25 +1,22 @@
-from sqlalchemy.orm import Session
-from typing import List
+from uuid import UUID
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 from app.db.models import Record
 from app.schemas.record import CreateRecordInput
 
-def create_record(db: Session, user_id: str, record_data: CreateRecordInput) -> Record:
-    record = Record(
-        date=record_data.date,
-        metric=record_data.metric,
-        value=record_data.value,
-        file_id=record_data.file_id,
-        user_id=user_id
+async def create(db: AsyncSession, user_id: UUID, record: CreateRecordInput) -> Record:
+    db_record = Record(
+        user_id=user_id,
+        date=record.date,
+        metric=record.metric,
+        value=record.value
     )
-    db.add(record)
-    db.commit()
-    db.refresh(record)
-    return record
+    db.add(db_record)
+    await db.commit()
+    await db.refresh(db_record)
+    return db_record
 
-def get_records_for_user(db: Session, user_id: str) -> List[Record]:
-    return (
-        db.query(Record)
-        .filter(Record.user_id == user_id)
-        .order_by(Record.date)
-        .all()
-    )
+async def get_by_user(db: AsyncSession, user_id: UUID) -> list[Record]:
+    stmt = select(Record).where(Record.user_id == user_id)
+    result = await db.execute(stmt)
+    return list(result.scalars().all())

@@ -1,10 +1,20 @@
-from sqlalchemy.orm import Session
-from app.db.models import User, Record
-from app.schemas.record import CreateRecordInput
-from app.repositories import record as record_repository
+from sqlalchemy.ext.asyncio import AsyncSession
+from app.schemas.record import CreateRecordInput, CreateRecordResponse
+from app.repositories import record as record_repo
+from app.db.models import User
+from typing import List
 
-def add_record(db: Session, user: User, record_data: CreateRecordInput) -> Record:
-    return record_repository.create_record(db, user.id, record_data)
+async def add_record(
+    db: AsyncSession,
+    user: User,
+    record: CreateRecordInput
+) -> CreateRecordResponse:
+    db_record = await record_repo.create(db, user.id, record)
+    return CreateRecordResponse.model_validate(db_record)
 
-def list_records(db: Session, user: User):
-    return record_repository.get_records_for_user(db, user.id)
+async def get_user_records(
+    db: AsyncSession,
+    user: User
+) -> List[CreateRecordResponse]:
+    records = await record_repo.get_by_user(db, user.id)
+    return [CreateRecordResponse.model_validate(record) for record in records]
