@@ -96,7 +96,6 @@
         const res = await fetch(`${API}/users/profile`, {
           headers: { Authorization: `Bearer ${token}` },
         });
-
         if (!res.ok) {
           if (res.status === 401) {
             localStorage.removeItem("token");
@@ -104,8 +103,8 @@
           }
           return;
         }
-
         const data = await res.json();
+
         document.getElementById("profile-name").textContent = data.name;
         document.getElementById("profile-email").textContent = data.email;
       }

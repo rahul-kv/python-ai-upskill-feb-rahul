@@ -6,6 +6,7 @@ from celery import Celery
 from app.db.session import SessionLocal
 from app.db.models import UploadedFile
 from app.db.models import Record
+from app.services.notification import publish_notification
 from datetime import datetime, timezone
 
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
@@ -70,7 +71,9 @@ def process_uploaded_file(file_hash: str, content: str, user_id: str):
 
         db.commit()
         logger.info(f"✅ Done processing file {file_hash}")
+        publish_notification(user_id, "Your file has been processed successfully.", type="success")
     except Exception:
         logger.exception("❌ Error while processing file")
+        publish_notification(user_id, "File processing failed. Please try again.", type="error")
     finally:
         db.close()
