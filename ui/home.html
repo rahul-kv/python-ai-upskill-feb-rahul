@@ -167,9 +167,8 @@
         <label>Metric</label>
         <select id="metric">
           <option value="hb">Hb</option>
-          <option value="tsh">TSH</option>
-          <option value="glucose">Glucose</option>
           <option value="cholesterol">Cholesterol</option>
+          <option value="blood_sugar">Blood Sugar</option>
         </select>
 
         <label>Date</label>
@@ -244,7 +243,7 @@
 
       function closeUploadModal() {
         document.getElementById("uploadModal").style.display = "none";
-        document.getElementById("report-file").value = ""; // Reset file input
+        document.getElementById("report-file").value = "";
       }
 
       async function submitUpload() {

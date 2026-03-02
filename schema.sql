@@ -1,5 +1,0 @@
-CREATE TABLE IF NOT EXISTS records (
-    id SERIAL PRIMARY KEY,
-    date DATE NOT NULL,
-    hb REAL NOT NULL CHECK (hb > 0)
-);
